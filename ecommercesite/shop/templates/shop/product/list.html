@@ -1,0 +1,34 @@
+{% extends "shop/base.html" %}
+{% block title %}
+    {% if category %}{{ category.name }}{% else %}Products{% endif %}
+{% endblock %}
+{% block content %}
+    <div id="sidebar">
+        <h3>Categories</h3>
+        <ul>
+            <li {% if not category %}class="selected"{% endif %}>
+                <a href="/">All</a>
+            </li>
+            {% for c in categories %}
+                <li {% if category.slug == c.slug %}class="selected"{% endif %}>
+                    <a href="/{{ c.slug }}/">{{ c.name }}</a>
+                </li>
+            {% endfor %}
+        </ul>
+    </div>
+    <div class="main">
+        <h1>{% if category %}{{ category.name }}{% else %}Products{% endif %}</h1>
+        <div class="product-list">
+            {% for product in products %}
+                <div class="item">
+                    <a href="/{{ product.id }}/{{ product.slug }}/">
+                        <img src="{{ product.image.url }}" alt="">
+                    </a>
+                    <a href="/{{ product.id }}/{{ product.slug }}/">{{ product.name }}</a>
+                    <br>
+                    ${{ product.price }}
+                </div>
+            {% endfor %}
+        </div>
+    </div>
+{% endblock %}
